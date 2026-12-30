@@ -38,7 +38,9 @@ python -m http.server 8791 --directory .
 Then open http://127.0.0.1:8791.
 
 ## Deploy
-GitHub Pages serves the `main` branch root. Push to `main` and Pages redeploys in a minute or two. After changing app files, bump `VERSION` in `sw.js` (and the `?v=` query strings in `index.html` if css/main.js changed) so phones pick up the update.
+**First time:** run `gh auth login --web` (a token that can create repos), then `powershell -ExecutionPolicy Bypass -File tools\deploy.ps1`. That creates the public repo `dthorpe23/engram`, pushes it and turns on Pages at **https://dthorpe23.github.io/engram/**.
+
+**After that:** GitHub Pages serves the `main` branch root. Push to `main` and Pages redeploys in a minute or two. After changing app files, bump `VERSION` in `sw.js` (and the `?v=` query strings in `index.html` if css/main.js changed) so phones pick up the update.
 
 ## Rebuilding the pools
 The scripts in `tools/` rebuild everything from public sources:
