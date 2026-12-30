@@ -1,0 +1,162 @@
+{
+ "English": {
+  "file": "english",
+  "m": 2200,
+  "f": 2200
+ },
+ "Arabic": {
+  "file": "arabic",
+  "m": 1458,
+  "f": 522
+ },
+ "Bengali": {
+  "file": "bengali",
+  "m": 139,
+  "f": 131
+ },
+ "Chinese": {
+  "file": "chinese",
+  "m": 359,
+  "f": 357
+ },
+ "Czech": {
+  "file": "czech",
+  "m": 85,
+  "f": 74
+ },
+ "Danish": {
+  "file": "danish",
+  "m": 83,
+  "f": 44
+ },
+ "Dutch": {
+  "file": "dutch",
+  "m": 237,
+  "f": 190
+ },
+ "Finnish": {
+  "file": "finnish",
+  "m": 112,
+  "f": 121
+ },
+ "French": {
+  "file": "french",
+  "m": 1178,
+  "f": 574
+ },
+ "German": {
+  "file": "german",
+  "m": 625,
+  "f": 230
+ },
+ "Greek": {
+  "file": "greek",
+  "m": 572,
+  "f": 328
+ },
+ "Hebrew": {
+  "file": "hebrew",
+  "m": 224,
+  "f": 146
+ },
+ "Hindi": {
+  "file": "hindi",
+  "m": 55,
+  "f": 241
+ },
+ "Hungarian": {
+  "file": "hungarian",
+  "m": 272,
+  "f": 194
+ },
+ "Irish": {
+  "file": "irish",
+  "m": 75,
+  "f": 42
+ },
+ "Italian": {
+  "file": "italian",
+  "m": 738,
+  "f": 332
+ },
+ "Japanese": {
+  "file": "japanese",
+  "m": 6524,
+  "f": 1569
+ },
+ "Korean": {
+  "file": "korean",
+  "m": 3080,
+  "f": 703
+ },
+ "Norwegian": {
+  "file": "norwegian",
+  "m": 83,
+  "f": 63
+ },
+ "Persian": {
+  "file": "persian",
+  "m": 150,
+  "f": 106
+ },
+ "Polish": {
+  "file": "polish",
+  "m": 716,
+  "f": 549
+ },
+ "Portuguese": {
+  "file": "portuguese",
+  "m": 429,
+  "f": 295
+ },
+ "Russian": {
+  "file": "russian",
+  "m": 224,
+  "f": 128
+ },
+ "Serbian": {
+  "file": "serbian",
+  "m": 64,
+  "f": 396
+ },
+ "Spanish": {
+  "file": "spanish",
+  "m": 720,
+  "f": 416
+ },
+ "Swedish": {
+  "file": "swedish",
+  "m": 220,
+  "f": 167
+ },
+ "Thai": {
+  "file": "thai",
+  "m": 127,
+  "f": 107
+ },
+ "Turkish": {
+  "file": "turkish",
+  "m": 780,
+  "f": 513
+ },
+ "Ukrainian": {
+  "file": "ukrainian",
+  "m": 238,
+  "f": 126
+ },
+ "Uzbek": {
+  "file": "uzbek",
+  "m": 92,
+  "f": 75
+ },
+ "Indonesian": {
+  "file": "indonesian",
+  "m": 98,
+  "f": 46
+ },
+ "Icelandic": {
+  "file": "icelandic",
+  "m": 46,
+  "f": 34
+ }
+}

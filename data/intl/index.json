@@ -1,0 +1,52 @@
+{
+ "Devanagari": {
+  "file": "devanagari",
+  "m": 81,
+  "f": 259
+ },
+ "Latin": {
+  "file": "latin",
+  "m": 6912,
+  "f": 5479
+ },
+ "Cyrillic": {
+  "file": "cyrillic",
+  "m": 1288,
+  "f": 603
+ },
+ "Arabic": {
+  "file": "arabic",
+  "m": 1515,
+  "f": 557
+ },
+ "Thai": {
+  "file": "thai",
+  "m": 128,
+  "f": 109
+ },
+ "Chinese": {
+  "file": "chinese",
+  "m": 420,
+  "f": 356
+ },
+ "Japanese": {
+  "file": "japanese",
+  "m": 7004,
+  "f": 1655
+ },
+ "Korean": {
+  "file": "korean",
+  "m": 3026,
+  "f": 704
+ },
+ "Hebrew": {
+  "file": "hebrew",
+  "m": 237,
+  "f": 158
+ },
+ "Persian": {
+  "file": "persian",
+  "m": 146,
+  "f": 103
+ }
+}
