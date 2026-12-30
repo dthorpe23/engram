@@ -46,6 +46,7 @@ Then open http://127.0.0.1:8791.
 The scripts in `tools/` rebuild everything from public sources:
 - `pull_images.py`: downloads Open Images validation photos, crops them square and writes per-file attribution.
 - `clip_images.py`: CLIP screen that drops unsuitable, text-heavy and blank photos and near-duplicates.
+- `clip_embed.py` + `clip_groups.py`: group photos by subject into `data/img-groups.json` so a trial shows at most one dog, one car, one plate of food and so on. Run `clip_embed.py <clip_dir> assets/img emb.npy`, then `clip_groups.py <clip_dir> emb.npy 80 0.84 data/img-groups.json`. `tools/exclude-images.json` lists photos never used in trials.
 - `rzip.py` + `pull_faces.py`: extract faces from the SFHQ-T2I zip on Hugging Face with HTTP range requests (no 23 GB download).
 - `clip_tag.py`: CLIP zero-shot tags for faces (gender, photo vs. illustration).
 - `build_pools.py`: words, names per language, international names per script, faces.

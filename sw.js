@@ -1,8 +1,8 @@
 // Engram service worker: app shell + data precached; photos/faces cached as they are used.
-const VERSION = 'engram-v1';
+const VERSION = 'engram-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css?v=1', 'js/main.js?v=1', 'js/events.js', 'js/store.js', 'js/data.js', 'js/trial.js', 'js/ui.js',
-  'data/manifest.json', 'data/words-en.json', 'data/names/index.json', 'data/names/english.json', 'data/intl/index.json', 'data/intl/latin.json',
+  'data/manifest.json', 'data/words-en.json', 'data/names/index.json', 'data/names/english.json', 'data/intl/index.json', 'data/intl/latin.json', 'data/img-groups.json',
   'icons/icon-192.png', 'icons/apple-touch-icon.png',
 ];
 const MEDIA = 'engram-media-v1';

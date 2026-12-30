@@ -8,6 +8,7 @@ export const loadManifest = () => json('data/manifest.json');
 export const loadWords = () => json('data/words-en.json');
 export const loadNameIndex = () => json('data/names/index.json');
 export const loadIntlIndex = () => json('data/intl/index.json');
+const loadImgGroups = () => json('data/img-groups.json');
 
 export function rng(seed) {
   let a = seed >>> 0 || 1;
@@ -57,6 +58,29 @@ export function wordMatches(answer, truth) {
   return answer.trim().toLowerCase().replace(/\s+/g, ' ') === truth.toLowerCase();
 }
 
+// ---------- images: one photo per subject group ----------
+// Photos are grouped by subject (tools/clip_groups.py). A trial takes at most one photo per group and skips
+// groups that look like ones already chosen, so you don't get three dogs in one session.
+async function pickImages(count, n, r) {
+  let G;
+  try { G = await loadImgGroups(); } catch { return sampleRange(count, n, r); }
+  // weighted shuffle (weight = sqrt of group size): big groups come up a bit more, so small groups' photos don't repeat too often
+  const order = G.groups.map((g, i) => [-Math.log(r() || 1e-9) / Math.sqrt(g.length), i]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  const out = [], usedGroups = new Set(), blocked = new Set(), usedTags = new Set();
+  const tagsOf = (id) => [G.tag[id - 1], G.tag2[id - 1]].filter((k) => k >= 0);
+  const take = (g, id) => { out.push(id); usedGroups.add(g); G.near[g].forEach((x) => blocked.add(x)); tagsOf(id).forEach((k) => usedTags.add(k)); };
+  // pass 1: new group, not a look-alike of a chosen group, and a photo whose subject isn't in the trial yet
+  for (const g of order) {
+    if (out.length === n) break;
+    if (blocked.has(g)) continue;
+    const pool = G.groups[g];
+    for (let t = 0; t < 40; t++) { const id = pool[Math.floor(r() * pool.length)]; if (!tagsOf(id).some((k) => usedTags.has(k))) { take(g, id); break; } }
+  }
+  // pass 2 (only for very long trials): relax the rules, still one photo per group
+  for (const g of order) { if (out.length === n) break; if (!usedGroups.has(g)) take(g, G.groups[g][Math.floor(r() * G.groups[g].length)]); }
+  return out;
+}
+
 // ---------- trial generation ----------
 export async function makeTrial(ev, n, prefs, seed) {
   const r = rng(seed ?? randSeed());
@@ -64,7 +88,7 @@ export async function makeTrial(ev, n, prefs, seed) {
   if (ev === 'cards') return { items: shuffle([...Array(52).keys()], r).slice(0, n) };
   if (ev === 'numbers') return { items: Array.from({ length: n }, () => Math.floor(r() * 10)) };
   if (ev === 'images') {
-    const items = sampleRange(man.images, n, r);
+    const items = await pickImages(man.images, n, r);
     return { items, recallPool: shuffle(items, r) };
   }
   if (ev === 'words') {
